@@ -67,7 +67,7 @@ puede bajar algo, porque ahí el límite pasa a ser el procesador preparando tan
 
 | Opción | Valor |
 |---|---|
-| API de gráficos | Predeterminada (OpenGL en este equipo) |
+| API de gráficos | Vulkan (driver Vulkan 1.4.357) |
 | FPS máximos | 240 |
 | VSync | desactivado |
 | Pantalla completa | sí (exclusiva) |
