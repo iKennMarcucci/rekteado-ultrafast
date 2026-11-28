@@ -10,7 +10,7 @@ Pensado para PvP: muchos FPS, luz clara y texto legible.
 - Sodium **0.9.3**.
 - El **Iris modificado de Rekteado**: [iKennMarcucci/Iris, rama `rekteado-vulkan`](https://github.com/iKennMarcucci/Iris/tree/rekteado-vulkan).
   Con un Iris normal el pack **no carga**, porque usa `lfx_isText` y `lfx_burnFade`, que solo da ese Iris.
-- API de gráficos en **Vulkan**.
+- API de gráficos **Vulkan u OpenGL** (funciona con las dos).
 
 ## Instalación
 
@@ -28,8 +28,57 @@ Pensado para PvP: muchos FPS, luz clara y texto legible.
 | Brillo de carteles y nicks | El texto de carteles y nombres sale con su color real, sin luz, sombra ni reflejos en agua o vidrio. La tinta luminosa, a plena luz. |
 | Luz al quemarte / Intensidad | Mientras ardes iluminas tu alrededor (unos 8 bloques), también en tercera persona, y se apaga poco a poco. |
 
-Ajustes usados por Rekteado: exposición 1,2; luz ambiental 3,0; reflejos en modo 1 (imagen volteada);
-muestreo temporal en "solo eliminación de ruido".
+## Rendimiento: 240 FPS estables
+
+Con la configuración y el equipo de abajo, el juego se mantiene en **240 FPS estables** (el tope puesto en 240 para un monitor
+de 240 Hz) en partidas y en el lobby de UniversoCraft. En zonas con muchísimos jugadores, cosméticos y hologramas a la vista
+puede bajar algo, porque ahí el límite pasa a ser el procesador preparando tantas entidades.
+
+### Equipo de prueba
+
+| | |
+|---|---|
+| Gráfica | NVIDIA GeForce RTX 4060 (8 GB), driver 621.14 |
+| Procesador | AMD Ryzen 7 5800X3D |
+| RAM | 32 GB (10 GB asignados a Minecraft) |
+| Monitor | 1920×1080, 240 Hz |
+| Sistema | Windows 11 |
+| Cliente | Lunar Client, Minecraft 26.3 + Fabric, Sodium 0.9.3, Iris modificado de Rekteado |
+
+### Ajustes del shader (Rekteado UltraFast)
+
+| Opción | Valor |
+|---|---|
+| Adaptación de exposición | 1.2 |
+| Luz ambiental | 3.0 |
+| Nivel mínimo de luz en cuevas | 0.060 |
+| Brillo nocturno | 0.70 |
+| Calidad de sombras | 3 (alta) |
+| Oclusión ambiental | activada, 3 muestras |
+| Reflejos | modo 1 (imagen volteada) |
+| Reflejo de nubes | desactivado |
+| Nubes volumétricas | desactivadas |
+| Niebla | desactivada |
+| Muestreo temporal | solo eliminación de ruido |
+| Intensidad de minerales | 1.0 |
+| Resto | valores por defecto |
+
+### Ajustes de vídeo de Minecraft
+
+| Opción | Valor |
+|---|---|
+| API de gráficos | Predeterminada (OpenGL en este equipo) |
+| FPS máximos | 240 |
+| VSync | desactivado |
+| Pantalla completa | sí (exclusiva) |
+| Distancia de renderizado / simulación | 24 / 24 chunks |
+| Mezcla de biomas | 4 |
+| Nubes | desactivadas |
+| Sombras de entidades | activadas |
+| Partículas | reducidas |
+| Niveles de mipmap | 4 |
+
+En Lunar Client, el *Multi-Threaded Rendering* está **desactivado**.
 
 ## Créditos y licencia
 
