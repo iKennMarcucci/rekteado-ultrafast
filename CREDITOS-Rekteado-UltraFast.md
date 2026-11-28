@@ -1,0 +1,16 @@
+# Rekteado UltraFast v1.0.0
+
+Versión modificada de **MakeUp - Ultra Fast 9.6a**, de javiergcim, distribuida bajo la licencia LGPL-3.0 (ver `LICENSE`).
+
+Shader original:
+- https://modrinth.com/shader/makeup-ultra-fast-shaders
+- https://github.com/javiergcim/MakeUpUltraFast
+
+## Cambios respecto al original
+- Exposición automática con caída ajustable (`EXPOSURE_FALLOFF`), para que las zonas al sol no se quemen.
+- Luz ambiental ajustable (`AMBIENT_BRIGHT`): aclara las sombras al aire libre sin tocar la luz directa.
+- Minerales del Overworld que brillan (`GLOWING_ORES`, `GLOWING_ORES_STRENGTH`).
+- Texto de carteles y nombres a su color real, sin luz, sombra ni reflejos en vidrio o agua (`GLOW_TEXT_STRENGTH`); tinta luminosa a plena luz.
+- Luz alrededor del jugador mientras arde, también en tercera persona y apagándose poco a poco (`BURNING_LIGHT`, `BURNING_LIGHT_STRENGTH`).
+
+Algunas funciones necesitan el Iris modificado de Rekteado (`lfx_isText` para el texto, `lfx_burnFade` para el fuego); con un Iris normal el pack no carga.
