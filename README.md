@@ -82,7 +82,7 @@ Desde la v1.2.1 son los **valores por defecto** del shader: al instalarlo ya vie
 | Niebla | desactivada |
 | Muestreo temporal | solo eliminación de ruido |
 | Intensidad de minerales | 1.0 |
-| DLSS | DLAA (con gráfica RTX y la carpeta `rekteado-dlss`; si no, desactivado) |
+| DLSS | desactivado (DLAA se ve más limpio, pero a 240 FPS cuesta un 15–20 % de los FPS en una RTX 4060) |
 | Escala de render | 100 % |
 
 ### Ajustes de vídeo de Minecraft
@@ -93,7 +93,7 @@ Desde la v1.2.1 son los **valores por defecto** del shader: al instalarlo ya vie
 | FPS máximos | 240 |
 | VSync | desactivado |
 | Pantalla completa | sí (exclusiva) |
-| Distancia de renderizado / simulación | 16 / 16 chunks |
+| Distancia de renderizado / simulación | 12 / 12 chunks |
 | Mezcla de biomas | 4 |
 | Nubes | desactivadas |
 | Sombras de entidades | activadas |
