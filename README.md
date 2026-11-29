@@ -65,6 +65,8 @@ puede bajar algo, porque ahí el límite pasa a ser el procesador preparando tan
 
 ### Ajustes del shader (Rekteado UltraFast)
 
+Desde la v1.2.1 son los **valores por defecto** del shader: al instalarlo ya viene así (salvo DLSS, que hay que activar).
+
 | Opción | Valor |
 |---|---|
 | Adaptación de exposición | 1.2 |
@@ -72,6 +74,7 @@ puede bajar algo, porque ahí el límite pasa a ser el procesador preparando tan
 | Nivel mínimo de luz en cuevas | 0.060 |
 | Brillo nocturno | 0.70 |
 | Calidad de sombras | 3 (alta) |
+| Distancia de sombras | corta (75 bloques) |
 | Oclusión ambiental | activada, 3 muestras |
 | Reflejos | modo 1 (imagen volteada) |
 | Reflejo de nubes | desactivado |
@@ -79,7 +82,8 @@ puede bajar algo, porque ahí el límite pasa a ser el procesador preparando tan
 | Niebla | desactivada |
 | Muestreo temporal | solo eliminación de ruido |
 | Intensidad de minerales | 1.0 |
-| Resto | valores por defecto |
+| DLSS | DLAA (con gráfica RTX y la carpeta `rekteado-dlss`; si no, desactivado) |
+| Escala de render | 100 % |
 
 ### Ajustes de vídeo de Minecraft
 
@@ -89,7 +93,7 @@ puede bajar algo, porque ahí el límite pasa a ser el procesador preparando tan
 | FPS máximos | 240 |
 | VSync | desactivado |
 | Pantalla completa | sí (exclusiva) |
-| Distancia de renderizado / simulación | 24 / 24 chunks |
+| Distancia de renderizado / simulación | 16 / 16 chunks |
 | Mezcla de biomas | 4 |
 | Nubes | desactivadas |
 | Sombras de entidades | activadas |
