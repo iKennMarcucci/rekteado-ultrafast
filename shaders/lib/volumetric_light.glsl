@@ -106,7 +106,7 @@ Volumetric light - MakeUp implementation
         float depth;
 
         for (int i = 0; i < CHEAP_GODRAY_SAMPLES; i++) {
-            depth = texture2D(depthtex1, dither2d).x;
+            depth = texture2DLod(depthtex1, dither2d, 0.0).x;  // explicit LOD: called inside a branch
             dither2d += ray_step;
             light += step(comp, depth);
         }

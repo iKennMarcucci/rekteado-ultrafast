@@ -207,12 +207,17 @@ void main() {
                 #else
                     vec3 shadow_real_pos = shadowPos;
                 #endif
+                // Skip the lookups where they can't change the result (no direct light, or past the shadow distance).
                 #if defined COLORED_SHADOW
-                    vec3 shadowValue = get_colored_shadow(shadow_real_pos, dither);
-                    shadowValue = mix(shadowValue, vec3(1.0), shadowDiffuse);
+                    vec3 shadowValue = vec3(1.0);
+                    if(directLightStrength > 0.0 && shadowDiffuse < 1.0) {
+                        shadowValue = mix(get_colored_shadow(shadow_real_pos, dither), vec3(1.0), shadowDiffuse);
+                    }
                 #else
-                    float shadowValue = get_shadow(shadow_real_pos, dither);
-                    shadowValue = mix(shadowValue, 1.0, shadowDiffuse);
+                    float shadowValue = 1.0;
+                    if(directLightStrength > 0.0 && shadowDiffuse < 1.0) {
+                        shadowValue = mix(get_shadow(shadow_real_pos, dither), 1.0, shadowDiffuse);
+                    }
                 #endif
             #else
                 float shadowValue = abs((dayNightMix * 2.0) - 1.0);
@@ -282,12 +287,17 @@ void main() {
                 vec3 shadow_real_pos = shadowPos;
             #endif
 
+            // Skip the lookups where they can't change the result (no direct light, or past the shadow distance).
             #if defined COLORED_SHADOW
-                vec3 shadowValue = get_colored_shadow(shadow_real_pos, dither);
-                shadowValue = mix(shadowValue, vec3(1.0), shadowDiffuse);
+                vec3 shadowValue = vec3(1.0);
+                if(directLightStrength > 0.0 && shadowDiffuse < 1.0) {
+                    shadowValue = mix(get_colored_shadow(shadow_real_pos, dither), vec3(1.0), shadowDiffuse);
+                }
             #else
-                float shadowValue = get_shadow(shadow_real_pos, dither);
-                shadowValue = mix(shadowValue, 1.0, shadowDiffuse);
+                float shadowValue = 1.0;
+                if(directLightStrength > 0.0 && shadowDiffuse < 1.0) {
+                    shadowValue = mix(get_shadow(shadow_real_pos, dither), 1.0, shadowDiffuse);
+                }
             #endif
         #else
             float shadowValue = abs((dayNightMix * 2.0) - 1.0);

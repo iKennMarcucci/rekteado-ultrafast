@@ -15,7 +15,7 @@ profile.comment=Los perfiles "sin sombras" están pensados para máquinas de baj
 #############################
 option.ACERCADE=Rekteado UltraFast
 option.ACERCADE.comment=Rekteado UltraFast v1.0.0: versión modificada de MakeUp - Ultra Fast 9.6a (de javiergcim, LGPL-3.0), ajustada para el Iris con Vulkan de Rekteado.
-value.ACERCADE.0=v1.0.0
+value.ACERCADE.0=v1.1.0
 
 # Opciones
 #############################

@@ -15,7 +15,7 @@ profile.comment=The "shadowless" profiles are designed for low-performance machi
 #############################
 option.ACERCADE=Rekteado UltraFast
 option.ACERCADE.comment=Rekteado UltraFast v1.0.0: a modified version of MakeUp - Ultra Fast 9.6a (by javiergcim, LGPL-3.0), tuned for Rekteado's Vulkan Iris build.
-value.ACERCADE.0=v1.0.0
+value.ACERCADE.0=v1.1.0
 
 #Options
 #############################

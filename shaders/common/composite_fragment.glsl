@@ -141,8 +141,6 @@ void main() {
             if(d > 0.9999) {
                 volumetricLight = 0.5;
             }
-        #else
-            float volumetricLight = ssGodrays(dither);
         #endif
 
         vec4 centerFarPlanePos = modeli_times_projectioni * (vec4(0.5, 0.5, 1.0, 1.0) * 2.0 - 1.0);
@@ -173,8 +171,12 @@ void main() {
             volumetricIntensity =
                 pow(clamp(volumetricIntensity, 0.0, 1.0), volumetricDayMixer) * 0.5 * abs(dayNightMix * 2.0 - 1.0);
 
-            blockColor.rgb =
-                mix(blockColor.rgb, volumetricLightColor * volumetricLight, volumetricIntensity * (volumetricLight * 0.5 + 0.5) * (1.0 - rainStrength));
+            // Facing away from the sun or moon (or in full rain) the blend weight is 0, so the ray samples are skipped.
+            if(volumetricIntensity > 0.0 && rainStrength < 1.0) {
+                float volumetricLight = ssGodrays(dither);
+                blockColor.rgb =
+                    mix(blockColor.rgb, volumetricLightColor * volumetricLight, volumetricIntensity * (volumetricLight * 0.5 + 0.5) * (1.0 - rainStrength));
+            }
         #endif
     #endif
 

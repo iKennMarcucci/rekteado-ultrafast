@@ -238,28 +238,54 @@ void main() {
         blockColor.rgb = endPortal();
     }
 
-    #if defined SHADOW_CASTING && !defined NETHER
-        #if SHADOW_LOCK > 0
-            vec3 offsetVector = vNormal * 0.002;
-            vec3 preSnapPos = vWorldPos + offsetVector;
-            float texelSize = SHADOW_LOCK;
-            vec3 absPos = preSnapPos + cameraPosition;
-            // Redondeo al bloque
-            vec3 snappedAbsolute = floor(absPos * texelSize) / texelSize;
-            snappedAbsolute += 0.5 / texelSize; // Centrar en el texel
-            vec3 final_world_pos = (snappedAbsolute - cameraPosition) + vBias;
-            vec3 shadow_real_pos = get_shadow_pos(final_world_pos);
-        #else
-            vec3 shadow_real_pos = shadowPos;
-        #endif
+    // Material gloss is computed before the shadow so we know whether any direct light reaches this pixel.
+    #if !defined GBUFFER_BEACONBEAM && !defined GBUFFER_ENTITY_GLOW && defined MATERIAL_GLOSS && !defined NETHER
+        float final_gloss_power = glossPower;
+        block_luma *= lumaFactor;
 
+        if(lumaPower < 0.0) {  // Metallic
+            final_gloss_power -= (block_luma * 73.334);
+        } else {
+            block_luma = pow(block_luma, lumaPower);
+        }
+
+        float material_gloss_factor = materialGloss(reflect(viewPositionNormalized, flatNormal), lmcoordAlt, final_gloss_power, flatNormal) * glossFactor;
+
+        float material = material_gloss_factor * block_luma;
+        float lfxDirectWeight = directLightStrength + material;
+    #else
+        float lfxDirectWeight = directLightStrength;
+    #endif
+
+    #if defined SHADOW_CASTING && !defined NETHER
+        // The shadow only scales direct light. Where none arrives (faces turned away from the sun, caves, indoors)
+        // or beyond the shadow distance (where it fades to 1), the lookups can't change the result, so skip them.
         #if defined COLORED_SHADOW
-            vec3 shadowValue = get_colored_shadow(shadow_real_pos, dither);
-            shadowValue = mix(shadowValue, vec3(1.0), shadowDiffuse);
+            vec3 shadowValue = vec3(1.0);
         #else
-            float shadowValue = get_shadow(shadow_real_pos, dither);
-            shadowValue = mix(shadowValue, 1.0, shadowDiffuse);
+            float shadowValue = 1.0;
         #endif
+        if(lfxDirectWeight > 0.0 && shadowDiffuse < 1.0) {
+            #if SHADOW_LOCK > 0
+                vec3 offsetVector = vNormal * 0.002;
+                vec3 preSnapPos = vWorldPos + offsetVector;
+                float texelSize = SHADOW_LOCK;
+                vec3 absPos = preSnapPos + cameraPosition;
+                // Redondeo al bloque
+                vec3 snappedAbsolute = floor(absPos * texelSize) / texelSize;
+                snappedAbsolute += 0.5 / texelSize; // Centrar en el texel
+                vec3 final_world_pos = (snappedAbsolute - cameraPosition) + vBias;
+                vec3 shadow_real_pos = get_shadow_pos(final_world_pos);
+            #else
+                vec3 shadow_real_pos = shadowPos;
+            #endif
+
+            #if defined COLORED_SHADOW
+                shadowValue = mix(get_colored_shadow(shadow_real_pos, dither), vec3(1.0), shadowDiffuse);
+            #else
+                shadowValue = mix(get_shadow(shadow_real_pos, dither), 1.0, shadowDiffuse);
+            #endif
+        }
     #else
         float shadowValue = abs((dayNightMix * 2.0) - 1.0);
     #endif
@@ -274,18 +300,6 @@ void main() {
                 finalCandleColor;
     #else
         #if defined MATERIAL_GLOSS && !defined NETHER
-            float final_gloss_power = glossPower;
-            block_luma *= lumaFactor;
-
-            if(lumaPower < 0.0) {  // Metallic
-                final_gloss_power -= (block_luma * 73.334);
-            } else {
-                block_luma = pow(block_luma, lumaPower);
-            }
-
-            float material_gloss_factor = materialGloss(reflect(viewPositionNormalized, flatNormal), lmcoordAlt, final_gloss_power, flatNormal) * glossFactor;
-
-            float material = material_gloss_factor * block_luma;
             vec3 realLight = omniLight +
                 (shadowValue * ((directLightColor * directLightStrength) + (directLightColor * material))) * (1.0 - (rainStrength * 0.75)) +
                 finalCandleColor;
