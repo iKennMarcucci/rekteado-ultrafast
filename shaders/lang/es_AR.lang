@@ -15,7 +15,7 @@ profile.comment=Los perfiles "sin sombras" están pensados para máquinas de baj
 #############################
 option.ACERCADE=Rekteado UltraFast
 option.ACERCADE.comment=Rekteado UltraFast v1.0.0: versión modificada de MakeUp - Ultra Fast 9.6a (de javiergcim, LGPL-3.0), ajustada para el Iris con Vulkan de Rekteado.
-value.ACERCADE.0=v1.1.0
+value.ACERCADE.0=v1.2.0
 
 # Opciones
 #############################
@@ -317,3 +317,20 @@ option.BURNING_LIGHT=Luz al quemarte
 option.BURNING_LIGHT.comment=Mientras estás en llamas, iluminas tu alrededor como una antorcha tenue.
 option.BURNING_LIGHT_STRENGTH=Intensidad al quemarte
 option.BURNING_LIGHT_STRENGTH.comment=Cuánta luz das mientras estás en llamas.
+option.RENDER_SCALE=Escala de render
+option.RENDER_SCALE.comment=Dibuja el mundo a menor resolución y lo reescala a la pantalla. Más FPS cuando la gráfica es el límite. El HUD, el chat y el crosshair siguen nítidos. Necesita el Iris de Rekteado.
+value.RENDER_SCALE.0.50=50% (máximo rendimiento)
+value.RENDER_SCALE.0.59=59% (rendimiento)
+value.RENDER_SCALE.0.67=67% (equilibrado)
+value.RENDER_SCALE.0.75=75% (calidad)
+value.RENDER_SCALE.0.84=84% (calidad alta)
+value.RENDER_SCALE.1.0=100% (nativa)
+option.UPSCALE_SHARPNESS=Nitidez del reescalado
+option.UPSCALE_SHARPNESS.comment=Nitidez extra al reescalar el mundo. Solo se usa con la escala de render por debajo de 100%.
+option.DLSS_MODE=DLSS (NVIDIA RTX)
+option.DLSS_MODE.comment=Antialiasing y reescalado con IA de NVIDIA. Solo gráficas RTX, con el Iris de Rekteado y su carpeta rekteado-dlss. Reemplaza al antialiasing del shader y a la escala de render.
+value.DLSS_MODE.0=Desactivado
+value.DLSS_MODE.1=DLAA (nativo)
+value.DLSS_MODE.2=Calidad
+value.DLSS_MODE.3=Equilibrado
+value.DLSS_MODE.4=Rendimiento

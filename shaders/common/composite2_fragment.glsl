@@ -21,7 +21,7 @@ uniform sampler2D colortex1;
     uniform sampler2D colortex5;
 #endif
 
-#if AA_TYPE > 0 || defined MOTION_BLUR
+#if AA_TYPE > 0 || defined MOTION_BLUR || DLSS_MODE > 0
     uniform sampler2D colortex3;  // TAA past averages
     uniform float pixelSizeX;
     uniform float pixelSizeY;
@@ -42,7 +42,7 @@ varying vec2 texcoord;
 
 /* Utility functions */
 
-#if AA_TYPE > 0 || defined MOTION_BLUR
+#if AA_TYPE > 0 || defined MOTION_BLUR || DLSS_MODE > 0
     #include "/lib/projection_utils.glsl"
 #endif
 
@@ -68,7 +68,7 @@ void main() {
     vec4 blockColor = texture2DLod(colortex1, texcoord, 0);
 
     // Precalc past position and velocity
-    #if AA_TYPE > 0 || defined MOTION_BLUR
+    #if AA_TYPE > 0 || defined MOTION_BLUR || DLSS_MODE > 0
         // Retrojection of previous frame
         float z_depth = texture2DLod(depthtex1, texcoord, 0).r;
         vec2 texcoordPast;
@@ -107,7 +107,14 @@ void main() {
         blockColor.rgb = motionBlur(blockColor.rgb, z_depth, velocity, dither, colortex1);
     #endif
 
-    #if AA_TYPE > 0
+    #if DLSS_MODE > 0
+        // DLSS does the antialiasing (and the upscale) after this pass: hand it the image and camera motion vectors,
+        // current -> previous position in UV (the Iris scales them to pixels).
+        blockColor = clamp(blockColor, vec4(0.0), vec4(vec3(50.0), 1.0));
+        /* DRAWBUFFERS:13 */
+        gl_FragData[0] = blockColor;
+        gl_FragData[1] = vec4(texcoordPast - texcoord, 0.0, 1.0);
+    #elif AA_TYPE > 0
         #ifdef SELECTIVE_TAA_V2
             float objectMask = texture2DLod(colortex2, texcoord, 0.0).r;
             float nextPreviousMask = objectMask;

@@ -134,7 +134,7 @@ attribute int blockEntityId;
 
 /* Utility functions */
 
-#if AA_TYPE > 0
+#if AA_TYPE > 0 || DLSS_MODE > 0
     #include "/src/taa_offset.glsl"
 #endif
 

@@ -15,7 +15,7 @@ profile.comment="Gölgesiz" profiller, gölgeler göz ardı edilerek düşük pe
 #############################
 option.ACERCADE=Rekteado UltraFast
 option.ACERCADE.comment=Bu shaderı kullandığınız için teşekkür ederiz! :). Daha iyi kalite için Optifine yerel kalite kontrollerini normal veya varsayılan değerlere ayarlayın.
-value.ACERCADE.0=v1.1.0
+value.ACERCADE.0=v1.2.0
 
 #Options
 #############################
@@ -298,3 +298,20 @@ option.SHARPENING=Keskinleştirme Şiddeti
 
 option.SELECTIVE_TAA_V2=Seçici TAA
 option.SELECTIVE_TAA_V2.comment=Varlıkların oluşturabileceği hayalet görüntü (ghosting) etkisini önlemek için zamansal süper örneklemeyi seçici olarak uygulayın. Orta etki.
+option.RENDER_SCALE=Render scale
+option.RENDER_SCALE.comment=Draws the world at a lower resolution and upscales it to the screen. More FPS when the graphics card is the limit. HUD, chat and crosshair stay sharp. Needs Rekteado's Iris.
+value.RENDER_SCALE.0.50=50% (max performance)
+value.RENDER_SCALE.0.59=59% (performance)
+value.RENDER_SCALE.0.67=67% (balanced)
+value.RENDER_SCALE.0.75=75% (quality)
+value.RENDER_SCALE.0.84=84% (high quality)
+value.RENDER_SCALE.1.0=100% (native)
+option.UPSCALE_SHARPNESS=Upscale sharpness
+option.UPSCALE_SHARPNESS.comment=Extra sharpness when upscaling the world. Only used with a render scale below 100%.
+option.DLSS_MODE=DLSS (NVIDIA RTX)
+option.DLSS_MODE.comment=NVIDIA AI antialiasing and upscaling. RTX cards only, with Rekteado's Iris and its rekteado-dlss folder. Replaces the shader's antialiasing and the render scale.
+value.DLSS_MODE.0=Off
+value.DLSS_MODE.1=DLAA (native)
+value.DLSS_MODE.2=Quality
+value.DLSS_MODE.3=Balanced
+value.DLSS_MODE.4=Performance

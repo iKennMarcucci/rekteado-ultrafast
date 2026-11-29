@@ -11,7 +11,7 @@ varying vec4 tintColor;
 
 /* Utility functions */
 
-#if AA_TYPE > 1
+#if AA_TYPE > 1 || DLSS_MODE > 0
     #include "/src/taa_offset.glsl"
 #endif
 
@@ -23,7 +23,7 @@ void main() {
     tintColor = gl_Color;
     gl_Position = muFtransform();
 
-    #if AA_TYPE > 1
+    #if AA_TYPE > 1 || DLSS_MODE > 0
         gl_Position.xy += taaOffset * gl_Position.w;
     #endif
 }

@@ -192,7 +192,7 @@ void main() {
     #endif
     if(blockType > 2.5) {  // Water
         #ifdef VANILLA_WATER
-            blockColor = texture2D(tex, texcoord);
+            blockColor = texture2D(tex, texcoord, lfxLodBias);
             #if defined SHADOW_CASTING && !defined NETHER
                 #if SHADOW_LOCK > 0
                     vec3 offsetVector = vNormal * 0.002;
@@ -238,7 +238,7 @@ void main() {
             blockColor.a = sqrt(blockColor.a);
         #else
             #if WATER_TEXTURE == 1
-                blockColor = texture2D(tex, texcoord);
+                blockColor = texture2D(tex, texcoord, lfxLodBias);
                 float waterTexture = luma(blockColor.rgb);
             #else
                 float waterTexture = 1.0;
@@ -268,7 +268,7 @@ void main() {
         #endif
 
     } else {  // Otros translúcidos
-        blockColor = texture2D(tex, texcoord);
+        blockColor = texture2D(tex, texcoord, lfxLodBias);
 
         blockColor *= tintColor;
 

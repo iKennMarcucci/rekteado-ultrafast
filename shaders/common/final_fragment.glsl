@@ -28,7 +28,11 @@ const int colortex1Format = R11F_G11F_B10F;
 /*
 const int colortex2Format = R8;
 */
-#ifdef DOF
+#if DLSS_MODE > 0
+/*
+const int colortex3Format = RG16F;
+*/
+#elif defined DOF
 /*
 const int colortex3Format = RGBA16F;
 */
@@ -70,6 +74,10 @@ uniform sampler2D colortex1;
 uniform sampler2D colortex2;
 #endif
 uniform float viewWidth;
+uniform float viewHeight;
+#if DLSS_MODE > 0
+    uniform sampler2D lfx_dlssOutput;  // full-size DLSS result, bound by Rekteado's Iris
+#endif
 
 #if AA_TYPE == 3 || defined IMAGE_SHARPENING
     uniform float pixelSizeX;
@@ -104,6 +112,8 @@ varying float exposure;
     #include "/lib/cas.glsl"
 #endif
 
+#include "/lib/upscale.glsl"
+
 
 // MAIN FUNCTION ------------------
 
@@ -113,10 +123,18 @@ void main() {
     #else
         vec3 blockColor;
 
-        #ifdef IMAGE_SHARPENING
+        #if DLSS_MODE > 0
+            // DLSS already antialiased and upscaled the image to the window size.
+            blockColor = texture2D(lfx_dlssOutput, texcoord).rgb;
+        #elif defined IMAGE_SHARPENING
             blockColor = CAS(texcoord);
         #else
-            blockColor = texture2D(colortex1, texcoord).rgb;
+            if (lfxRenderScale < 0.999) {
+                // The world was drawn smaller (viewWidth/viewHeight are its size): upscale it to the window.
+                blockColor = lfx_upscale(colortex1, texcoord, vec2(viewWidth, viewHeight));
+            } else {
+                blockColor = texture2D(colortex1, texcoord).rgb;
+            }
         #endif
 
         #if AA_TYPE == 3 && !defined DOF

@@ -1,4 +1,9 @@
-#if MC_VERSION >= 11604
+#if DLSS_MODE > 0
+    // DLSS: Rekteado's Iris picks the sub-pixel jitter each frame (and hands the same value to DLSS).
+    uniform vec2 lfx_jitter;
+    #define taaOffset lfx_jitter
+    uniform vec2 fixedTaaCorrection;
+#elif MC_VERSION >= 11604
     uniform vec2 taaOffset;
     uniform vec2 fixedTaaCorrection;
 #else

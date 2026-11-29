@@ -32,7 +32,7 @@ varying vec4 star_data;
 
 /* Utility functions */
 
-#if AA_TYPE > 0
+#if AA_TYPE > 0 || DLSS_MODE > 0
     #include "/src/taa_offset.glsl"
 #endif
 
@@ -45,7 +45,7 @@ varying vec4 star_data;
 void main() {
     gl_Position = gl_ModelViewProjectionMatrix * gl_Vertex;
 
-    #if AA_TYPE > 0
+    #if AA_TYPE > 0 || DLSS_MODE > 0
         gl_Position.xy += taaOffset * gl_Position.w;
     #endif
 

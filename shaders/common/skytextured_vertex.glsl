@@ -16,7 +16,7 @@ varying vec2 texcoord;
 varying vec4 tintColor;
 varying float sky_luma_correction;
 
-#if AA_TYPE > 0
+#if AA_TYPE > 0 || DLSS_MODE > 0
     #include "/src/taa_offset.glsl"
 #endif
 
@@ -44,7 +44,7 @@ void main() {
 
     gl_Position = gl_ModelViewProjectionMatrix * gl_Vertex;
 
-    #if AA_TYPE > 0
+    #if AA_TYPE > 0 || DLSS_MODE > 0
         gl_Position.xy += taaOffset * gl_Position.w;
     #endif
 }

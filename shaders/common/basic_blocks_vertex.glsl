@@ -30,7 +30,7 @@ varying vec3 basicLight;
 #include "/lib/luma.glsl"
 #include "/lib/basic_utils.glsl"
 
-#if AA_TYPE > 0
+#if AA_TYPE > 0 || DLSS_MODE > 0
     #include "/src/taa_offset.glsl"
 #endif
 

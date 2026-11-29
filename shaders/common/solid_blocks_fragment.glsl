@@ -185,13 +185,13 @@ void main() {
 
     // Toma el color puro del bloque
     #if defined GBUFFER_ENTITIES && BLACK_ENTITY_FIX == 1
-        vec4 blockColor = texture2D(tex, texcoord);
+        vec4 blockColor = texture2D(tex, texcoord, lfxLodBias);
         if(blockColor.a < 0.1 && entityId != 10101) {   // Black entities bug workaround
             discard;
         }
         blockColor *= tintColor;
     #else
-        vec4 blockColor = texture2D(tex, texcoord) * tintColor;
+        vec4 blockColor = texture2D(tex, texcoord, lfxLodBias) * tintColor;
     #endif
 
     #if defined GBUFFER_ENTITIES

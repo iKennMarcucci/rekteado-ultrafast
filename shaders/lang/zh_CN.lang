@@ -15,7 +15,7 @@ profile.comment=“无阴影”配置文件是为低性能电脑设计的，不�
 #############################
 option.ACERCADE=Rekteado UltraFast
 option.ACERCADE.comment=感谢你使用这款着色器！ :). 将高清修复的原生画质选项设为正常值/默认值，可获得更好的画质。
-value.ACERCADE.0=v1.1.0
+value.ACERCADE.0=v1.2.0
 
 #Options
 #############################
@@ -303,3 +303,20 @@ option.SHARPENING=锐化强度
 
 option.SELECTIVE_TAA_V2=选择性 TAA
 option.SELECTIVE_TAA_V2.comment=选择性地应用时间超采样,以避免实体可能产生的鬼影效应。影响程度:中等。
+option.RENDER_SCALE=Render scale
+option.RENDER_SCALE.comment=Draws the world at a lower resolution and upscales it to the screen. More FPS when the graphics card is the limit. HUD, chat and crosshair stay sharp. Needs Rekteado's Iris.
+value.RENDER_SCALE.0.50=50% (max performance)
+value.RENDER_SCALE.0.59=59% (performance)
+value.RENDER_SCALE.0.67=67% (balanced)
+value.RENDER_SCALE.0.75=75% (quality)
+value.RENDER_SCALE.0.84=84% (high quality)
+value.RENDER_SCALE.1.0=100% (native)
+option.UPSCALE_SHARPNESS=Upscale sharpness
+option.UPSCALE_SHARPNESS.comment=Extra sharpness when upscaling the world. Only used with a render scale below 100%.
+option.DLSS_MODE=DLSS (NVIDIA RTX)
+option.DLSS_MODE.comment=NVIDIA AI antialiasing and upscaling. RTX cards only, with Rekteado's Iris and its rekteado-dlss folder. Replaces the shader's antialiasing and the render scale.
+value.DLSS_MODE.0=Off
+value.DLSS_MODE.1=DLAA (native)
+value.DLSS_MODE.2=Quality
+value.DLSS_MODE.3=Balanced
+value.DLSS_MODE.4=Performance

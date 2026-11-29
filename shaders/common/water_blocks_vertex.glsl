@@ -98,7 +98,7 @@ attribute vec4 at_tangent;
 
 /* Utility functions */
 
-#if AA_TYPE > 1
+#if AA_TYPE > 1 || DLSS_MODE > 0
     #include "/src/taa_offset.glsl"
 #endif
 

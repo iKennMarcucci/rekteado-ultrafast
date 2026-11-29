@@ -6,7 +6,7 @@ gl_Position = gl_ModelViewProjectionMatrix * gl_Vertex;
 gl_FogFragCoord = length(viewSpacePos4D.xyz);
 
 
-#if AA_TYPE > 1
+#if AA_TYPE > 1 || DLSS_MODE > 0
     gl_Position.xy += taaOffset * gl_Position.w;
 #endif
 

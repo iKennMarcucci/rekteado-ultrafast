@@ -10,6 +10,7 @@ Pensado para PvP: muchos FPS, luz clara y texto legible.
 - Sodium **0.9.3**.
 - El **Iris modificado de Rekteado**: [iKennMarcucci/Iris, rama `rekteado-vulkan`](https://github.com/iKennMarcucci/Iris/tree/rekteado-vulkan).
   Con un Iris normal el pack **no carga**, porque usa `lfx_isText` y `lfx_burnFade`, que solo da ese Iris.
+  Para DLSS, la escala de render y Reflex hace falta la versión **1.2.0** o posterior.
 - API de gráficos **Vulkan u OpenGL** (funciona con las dos).
 
 ## Instalación
@@ -27,6 +28,23 @@ Pensado para PvP: muchos FPS, luz clara y texto legible.
 | Minerales brillantes / Intensidad | Las manchas de color de los minerales del Overworld brillan un poco. |
 | Brillo de carteles y nicks | El texto de carteles y nombres sale con su color real, sin luz, sombra ni reflejos en agua o vidrio. La tinta luminosa, a plena luz. |
 | Luz al quemarte / Intensidad | Mientras ardes iluminas tu alrededor (unos 8 bloques), también en tercera persona, y se apaga poco a poco. |
+
+| Opción (menú *Post*) | Qué hace |
+|---|---|
+| DLSS (NVIDIA RTX) | Antialiasing y reescalado con IA de NVIDIA: DLAA (resolución nativa, la imagen más limpia), Calidad (67 %), Equilibrado (58 %) o Rendimiento (50 %). Reemplaza al antialiasing del shader y a la escala de render. Ver *DLSS* abajo. |
+| Escala de render / Nitidez del reescalado | Dibuja el mundo más pequeño (50–100 %) y lo reescala con un filtro bicúbico sin halos. Más FPS solo si la gráfica es el límite; con las texturas de Minecraft se ve más suave. HUD, chat y crosshair siguen nítidos. |
+
+### DLSS
+
+Funciona solo con gráficas **NVIDIA RTX**, la API **Vulkan** y el Iris de Rekteado **1.2.0 o posterior**.
+Además hace falta la carpeta `rekteado-dlss/` dentro de la carpeta del perfil o del juego (al lado de `mods/`), con
+`rekteado_dlss.dll` y `nvngx_dlss.dll`: se descarga desde
+[rekteado-dlss](https://github.com/iKennMarcucci/rekteado-dlss/releases). Sin esa carpeta, o con otra gráfica, la opción
+no hace nada y el shader funciona igual. Si la gráfica ya va sobrada (por ejemplo a 240 FPS en un monitor de 240 Hz),
+DLSS mejora la nitidez pero no da más FPS.
+
+El Iris de Rekteado también trae **NVIDIA Reflex** (baja latencia + boost), activado por defecto en gráficas NVIDIA con
+driver reciente; no necesita la carpeta de DLSS.
 
 ## Rendimiento: 240 FPS estables
 
